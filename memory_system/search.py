@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, Iterable, Protocol, Sequence
 
 from . import notes as note_format
+from .store import replace
 
 TOKEN = re.compile(r'[^\W_]+', flags=re.UNICODE)
 STOPWORDS = frozenset('''
@@ -234,7 +235,7 @@ class VectorStore:
         try:
             with os.fdopen(fd, 'w', encoding='utf-8') as stream:
                 stream.write(json.dumps(payload, separators=(',', ':')) + '\n')
-            temporary.replace(path)
+            replace(temporary, path)
         finally:
             temporary.unlink(missing_ok=True)
 

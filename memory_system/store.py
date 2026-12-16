@@ -91,7 +91,7 @@ def lock_exclusive(stream: Any) -> None:
             msvcrt.locking(stream.fileno(), msvcrt.LK_LOCK, 1)
             return
         except OSError as error:
-            if error.errno not in (errno.EDEADLOCK, errno.EACCES):
+            if error.errno not in (errno.EACCES, getattr(errno, 'EDEADLK', -1), getattr(errno, 'EDEADLOCK', -1)):
                 raise
 
 

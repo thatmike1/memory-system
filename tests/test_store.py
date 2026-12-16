@@ -32,7 +32,7 @@ def locking(fd, mode, nbytes):
             return fcntl.lockf(fd, fcntl.LOCK_EX | fcntl.LOCK_NB, nbytes, start)
         except OSError:
             time.sleep(0.05)
-    raise OSError(errno.EDEADLOCK, 'Resource deadlock avoided')
+    raise OSError(errno.EDEADLK, 'Resource deadlock avoided')
 msvcrt = types.SimpleNamespace(LK_UNLCK=0, LK_LOCK=1, locking=locking)
 """
 

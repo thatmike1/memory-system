@@ -78,13 +78,13 @@ class SearchTests(Isolated):
         notes = search.load_notes(self.base)
         store = search.VectorStore(self.base / 'vectors', FakeEmbedder())
         barrier = threading.Barrier(2)
-        replace = Path.replace
+        replace = search.replace
 
         def aligned(source, target):
             barrier.wait(timeout=5)
             return replace(source, target)
 
-        with patch.object(Path, 'replace', aligned), concurrent.futures.ThreadPoolExecutor(2) as pool:
+        with patch.object(search, 'replace', aligned), concurrent.futures.ThreadPoolExecutor(2) as pool:
             results = list(pool.map(store.load, [notes, notes]))
         self.assertEqual(results, [{'tools/first.md': [1.0, 0.0]}] * 2)
         self.assertEqual(store._read(notes[0]), [1.0, 0.0])

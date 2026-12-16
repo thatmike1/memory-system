@@ -174,7 +174,7 @@ def walk(demo):
         raise SystemExit(f'search did not find the note: {found[:300]}')
     event = json.dumps({'cwd': str(demo.work), 'prompt': 'How wide are the gallery previews?'})
     hint = demo.memory('hint', stdin=event)
-    if NOTE not in json.dumps(hint):
+    if str(Path(NOTE)) not in hint['hookSpecificOutput']['additionalContext']:
         raise SystemExit('the first note did not appear in the offline prompt hint')
     print('   The prompt hook suggested the gallery note.')
     current = demo.memory('read', NOTE)['content']
