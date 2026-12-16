@@ -10,6 +10,10 @@ Three skills keep the notes useful across sessions.
 - **memory-review** checks changes against their evidence and links corrections to the original mistakes. New notes are available immediately, even before review.
 - **memory-recall** searches the current notes and checks details that may have changed.
 
+## How it works
+
+[![A session saves a build cache rule. A later session finds and corrects it. The helper blocks a stale edit. Future sessions see the corrected Markdown note, while the journal keeps both versions, their sources and the review verdicts.](docs/how-it-works.png)](docs/how-it-works.png)
+
 ## Try it first
 
 The demo runs in a temporary home folder that is deleted afterwards. It clears the environment and blocks network access, so it cannot touch your real notes or accounts.
