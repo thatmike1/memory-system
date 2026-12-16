@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+.DS_Store
+
+# keep local collections, settings and generated data out of source control
+.memory/
+notes/
+history/
+vectors/
+*.jsonl
+*.sqlite*
+*.sock
+config.toml
+.env
+.env.*
+*.key
+MEMORY.md
+ARCHIVE.md
