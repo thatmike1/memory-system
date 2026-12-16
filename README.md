@@ -1,16 +1,17 @@
 # memory-system
 
-Long-lived memory for coding agents, kept as plain Markdown notes on your own disk.
+Shared memory for Claude Code and Codex, stored as plain Markdown notes on your own disk. The core runs offline on Python 3.11 or newer with SQLite FTS5. Hosted embeddings are optional.
 
-Tell one agent to keep the original photos when exporting previews at 800 px. Correct the size to 1200 px in another session. The next agent can find the current setting, see that it still needs to keep the originals and trace the change back to its source.
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/memory-cycle-mobile.png">
+  <img src="docs/memory-cycle.png" width="100%" alt="An agent saves an 800 px photo preview rule in Markdown. You correct it to 1200 px. The next agent finds 1200 px and the instruction to keep originals. The journal keeps both versions, their sources and the review.">
+</picture>
 
-Claude Code and Codex can use the same folder of notes. Three skills teach them how to maintain it.
+Three skills keep the notes useful across sessions.
 
-- **memory-recall** finds the relevant notes and checks details that may have changed.
-- **memory-capture** updates a topic with its source and evidence. The helper rejects an edit if another writer changed the note in the meantime.
-- **memory-review** checks recent changes against their evidence and links a correction to the original mistake.
-
-The core runs offline on Python 3.11 or newer with SQLite FTS5. Hosted embeddings are optional.
+- **memory-capture** records a change with its source and evidence. If someone edited the note in the meantime, the helper rejects the stale draft.
+- **memory-review** checks changes against their evidence and links corrections to the original mistakes. New notes are available immediately, even before review.
+- **memory-recall** searches the current notes and checks details that may have changed.
 
 ## Try it first
 
@@ -22,7 +23,7 @@ cd ~/memory-system
 python3 demo.py
 ```
 
-It follows a made-up photo gallery: an agent saves "export previews at 800 px, keep the originals", a stale second writer is refused, the size is corrected to 1200 px with a link back to the mistake, and a search then finds the 1200 px note with the originals rule intact. The journal still shows both versions and the verdict. `python3 demo.py --keep` leaves the temporary folder so you can look around.
+The demo walks through the photo gallery example above. It also tries to overwrite the first note with a stale draft and shows why the helper refuses. Run `python3 demo.py --keep` to inspect the notes, generated index and journal afterwards.
 
 ## Set up your own store
 
