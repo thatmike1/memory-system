@@ -2,10 +2,7 @@
 
 Shared memory for Claude Code and Codex, stored as plain Markdown notes on your own disk. The core runs offline on Python 3.11 or newer with SQLite FTS5. Hosted embeddings are optional.
 
-<picture>
-  <source media="(max-width: 640px)" srcset="docs/memory-cycle-mobile.png">
-  <img src="docs/memory-cycle.png" width="100%" alt="An agent saves an 800 px photo preview rule in Markdown. You correct it to 1200 px. The next agent finds 1200 px and the instruction to keep originals. The journal keeps both versions, their sources and the review.">
-</picture>
+Search reads the current version of each note. A separate, append-only journal keeps earlier versions, the evidence for each change and the review history.
 
 Three skills keep the notes useful across sessions.
 
@@ -23,7 +20,9 @@ cd ~/memory-system
 python3 demo.py
 ```
 
-The demo walks through the photo gallery example above. It also tries to overwrite the first note with a stale draft and shows why the helper refuses. Run `python3 demo.py --keep` to inspect the notes, generated index and journal afterwards.
+The demo saves a gallery preview width of 800 px, rejects a stale edit and corrects the width to 1200 px. A search finds the updated note with the instruction to keep the original photos intact. The journal shows both versions and links the correction to the first capture.
+
+Run `python3 demo.py --keep` to inspect the notes, generated index and journal afterwards.
 
 ## Set up your own store
 
